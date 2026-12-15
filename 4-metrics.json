@@ -1,0 +1,121 @@
+{
+ "labels": [
+  "correct",
+  "partially_correct_incomplete",
+  "incorrect"
+ ],
+ "datasets": {
+  "beetle": {
+   "n_test": 819,
+   "accuracy": 0.5946,
+   "macro_f1": 0.5732,
+   "baseline_majority_acc": 0.42,
+   "per_class_recall": {
+    "correct": 0.61,
+    "partially_correct_incomplete": 0.471,
+    "incorrect": 0.647
+   },
+   "confusion": [
+    [
+     210,
+     51,
+     83
+    ],
+    [
+     45,
+     81,
+     46
+    ],
+    [
+     48,
+     59,
+     196
+    ]
+   ],
+   "abstention": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_on_kept": 0.595
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 0.902,
+     "accuracy_on_kept": 0.621
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.737,
+     "accuracy_on_kept": 0.651
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.563,
+     "accuracy_on_kept": 0.694
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.414,
+     "accuracy_on_kept": 0.737
+    }
+   ]
+  },
+  "sciEntsBank": {
+   "n_test": 733,
+   "accuracy": 0.4884,
+   "macro_f1": 0.4634,
+   "baseline_majority_acc": 0.4106,
+   "per_class_recall": {
+    "correct": 0.551,
+    "partially_correct_incomplete": 0.291,
+    "incorrect": 0.549
+   },
+   "confusion": [
+    [
+     166,
+     36,
+     99
+    ],
+    [
+     53,
+     51,
+     71
+    ],
+    [
+     68,
+     48,
+     141
+    ]
+   ],
+   "abstention": [
+    {
+     "threshold": 0.0,
+     "coverage": 1.0,
+     "accuracy_on_kept": 0.488
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 0.88,
+     "accuracy_on_kept": 0.509
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.689,
+     "accuracy_on_kept": 0.541
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.531,
+     "accuracy_on_kept": 0.584
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.359,
+     "accuracy_on_kept": 0.639
+    }
+   ]
+  }
+ },
+ "source": "SemEval-2013 Task 7 (SciEntsBank, Beetle), 3-way mapping: correct / partially_correct_incomplete / incorrect (contradictory, irrelevant and non_domain folded into incorrect)",
+ "split": "trained on the official train split, evaluated on the official test-unseen-questions split"
+}

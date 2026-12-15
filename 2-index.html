@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Second Look — read the answer, not just the score</title>
+<style>
+  :root {
+    --bg: #14161a;
+    --panel: #1b1e24;
+    --line: #2a2f38;
+    --ink: #e9edf2;
+    --muted: #9aa4b2;
+    --lime: #c7f94a;
+    --lime-dim: #93b837;
+    --warn: #f0a04a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header { padding: 48px 24px 28px; max-width: 980px; margin: 0 auto; }
+  .tag { color: var(--lime); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 12px 0 10px; letter-spacing: -.02em; }
+  h1 span { color: var(--lime); }
+  .lede { color: var(--muted); max-width: 720px; font-size: 17px; }
+  main { max-width: 980px; margin: 0 auto; padding: 0 24px 80px; }
+  section { border-top: 1px solid var(--line); padding: 32px 0; }
+  h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -.01em; }
+  h2 .num { color: var(--lime-dim); font-variant-numeric: tabular-nums; margin-right: 10px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: .02em; }
+  textarea, select {
+    width: 100%; background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 13px; font: inherit; resize: vertical;
+  }
+  textarea:focus, select:focus { outline: 2px solid var(--lime-dim); outline-offset: 1px; }
+  .row { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .row.two { grid-template-columns: 1fr 1fr; } }
+  button {
+    background: var(--lime); color: #10130a; border: 0; border-radius: 10px;
+    padding: 12px 20px; font: inherit; font-weight: 650; cursor: pointer; margin-top: 14px;
+  }
+  button:hover { background: #d4ff63; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  #result { margin-top: 18px; }
+  .verdict { border-left: 3px solid var(--lime); padding: 6px 0 6px 14px; margin-bottom: 16px; }
+  .verdict.abstain { border-left-color: var(--warn); }
+  .verdict-label { font-size: 22px; font-weight: 650; }
+  .verdict.abstain .verdict-label { color: var(--warn); }
+  .verdict-sub { color: var(--muted); font-size: 14px; }
+  .bars { display: grid; gap: 8px; margin: 12px 0 18px; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; font-size: 14px; }
+  .bar { background: #23272f; height: 9px; border-radius: 6px; overflow: hidden; }
+  .fill { display: block; height: 100%; background: var(--lime); }
+  .bar-num { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .chip { font-size: 13px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
+  .chip.up { color: var(--lime); border-color: var(--lime-dim); }
+  .chip.down { color: var(--muted); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 22px; letter-spacing: -.01em; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  ul { color: var(--muted); padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 24px 0 60px; }
+  code { background: #23272f; padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">ConstructEd 2026 · working prototype</div>
+  <h1>Second Look reads the <span>answer</span>, not just the score.</h1>
+  <p class="lede">
+    Paste a question, the reference answer, and what a student wrote. A trained model says whether the
+    answer shows understanding, only partly does, or does not, and says so only when it is confident enough.
+    When it is unsure it says that instead of guessing.
+  </p>
+</header>
+
+<main>
+  <section>
+    <h2><span class="num">01</span>Check one answer</h2>
+    <div class="row two">
+      <div>
+        <label for="q">Question</label>
+        <textarea id="q" rows="3">Georgia found one brown mineral and one black mineral. How can she test them for hardness using only the two minerals?</textarea>
+      </div>
+      <div>
+        <label for="ref">Reference answer</label>
+        <textarea id="ref" rows="3">Rub the minerals together and see which one scratches the other.</textarea>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <label for="ans">Student answer</label>
+      <textarea id="ans" rows="3">She can do a scratch test and see which one is harder.</textarea>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div>
+        <label for="dataset">Model</label>
+        <select id="dataset">
+          <option value="beetle">Beetle (elementary science)</option>
+          <option value="sciEntsBank">SciEntsBank (science, many domains)</option>
+        </select>
+      </div>
+    </div>
+    <button id="go">Check this answer</button>
+    <div id="result" class="panel">
+      <p class="muted" id="verdict">Loading model…</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>What it scores on questions it has never seen</h2>
+    <p class="muted small">
+      Trained on the official SemEval-2013 Task 7 training split, scored on the official
+      <em>unseen questions</em> split, so every question below was new to the model.
+      Three labels: correct, partially correct, or not correct (contradictory, irrelevant and out-of-domain folded in).
+    </p>
+    <div class="stats">
+      <div class="stat"><b id="stat-acc">—</b><span>accuracy</span></div>
+      <div class="stat"><b id="stat-base">—</b><span>always-guess-the-biggest-class baseline</span></div>
+      <div class="stat"><b id="stat-f1">—</b><span>macro F1</span></div>
+      <div class="stat"><b id="stat-n">—</b><span>held-out answers</span></div>
+    </div>
+    <table>
+      <thead><tr><th>Confidence cutoff</th><th>Answers kept</th><th>Accuracy on those kept</th></tr></thead>
+      <tbody id="curve"></tbody>
+    </table>
+    <p class="muted small" style="margin-top:10px">
+      The cutoff is the product: at 0.6 the tool answers about three answers in four and is right about two in three.
+      Below that it asks for a human read. Numbers move with the model selected above.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>What this is not</h2>
+    <ul>
+      <li>Not an autograder. It sorts answers into three coarse buckets and abstains; it never assigns marks.</li>
+      <li>It reads wording, not reasoning. An answer that is right for the wrong reason can pass, and a correct paraphrase in unfamiliar words can fail.</li>
+      <li>Trained on science short answers from SemEval-2013. Other subjects and longer answers are out of distribution.</li>
+      <li>The honest number is in section 02, including the baseline it has to beat. On SciEntsBank the gain over always guessing is small.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>How it works</h2>
+    <p class="muted small">
+      Word unigrams and bigrams from the student answer, the same from question plus reference answer,
+      and six overlap features (answer-to-reference overlap, answer-to-question overlap, lengths, negation presence)
+      go into a multinomial logistic regression. Everything runs in this page: the exported weights are the model,
+      no server, no API key, no data leaves the browser.
+    </p>
+  </section>
+
+  <footer>
+    Data: SemEval-2013 Task 7 student response analysis (SciEntsBank and Beetle), used under its research licence.
+    Built as a working prototype for ConstructEd 2026, with AI assistance disclosed on the submission.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
